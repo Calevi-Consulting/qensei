@@ -27,11 +27,11 @@ PY_VERSION="${PY_VERSION:-3.14}"
 # uv is the bootstrap tool (it provisions a standalone interpreter + Poetry). Pinned rather
 # than "latest" so the bootstrap is reproducible and a version bump is a reviewable diff —
 # the same discipline .pre-commit-config.yaml applies to its hook revs. Bump deliberately.
-UV_BOOTSTRAP_VERSION="0.12.10"
+UV_BOOTSTRAP_VERSION="0.14.0"
 # sha256 of https://astral.sh/uv/$UV_BOOTSTRAP_VERSION/install.sh, checked before the script is
 # executed — a pinned URL alone still trusts whatever the CDN serves. Recompute when bumping:
 #   curl -LsSf https://astral.sh/uv/<version>/install.sh | sha256sum
-UV_BOOTSTRAP_SHA256="a3196b75f697a1adaa5e4af34ffba7629c710931ab1dac33bab59ecf228080bb"
+UV_BOOTSTRAP_SHA256="1cf969be5fcc047c827961e3d01261692caa370a456a3c422cdb1e8baed247f3"
 
 PY=""       # interpreter satisfying the project's Python constraint
 UV=""       # uv, used only as the provisioning tool (never a runtime dependency)
