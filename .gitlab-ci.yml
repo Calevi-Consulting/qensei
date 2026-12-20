@@ -23,8 +23,13 @@ default:
     when: [runner_system_failure, stuck_or_timeout_failure]
 
 # --- check stage: lint + CVE + framework tests + the deterministic gates ----
+# Runs on every supported Python: 3.14 is the floor (pyproject `python = "^3.14"`), 3.15 the newest.
 checks:
   stage: check
+  image: python:${PYTHON_VERSION}-slim
+  parallel:
+    matrix:
+      - PYTHON_VERSION: ["3.14", "3.15"]
   before_script:
     - apt-get update -qq && apt-get install -y -qq git make >/dev/null
     - pip install --quiet poetry
