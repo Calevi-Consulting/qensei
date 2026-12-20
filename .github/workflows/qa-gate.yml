@@ -51,7 +51,7 @@ jobs:
 
   # Code quality + security + framework tests — site-independent, on every push/PR.
   # Runs on every supported Python: 3.14 is the floor (pyproject `python = "^3.14"`), 3.15 the newest.
-  checks:
+  checks-python:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -90,6 +90,19 @@ jobs:
         with:
           name: junit-unit-py${{ matrix.python }}   # artifact names must be unique across the matrix
           path: report-unit.xml
+
+  # The single `checks` status that branch protection requires: green only when every Python in the
+  # matrix above is green (a matrix job reports one status per entry, never a bare `checks`).
+  checks:
+    needs: checks-python
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          RESULT: ${{ needs.checks-python.result }}
+        run: |
+          echo "checks-python: $RESULT"
+          [ "$RESULT" = "success" ]
 
   # The site integration gate — the chosen site's packs under pytest + xdist. fail-fast off so
   # every selected site reports. QAF_SITES narrows the bridge (tools/tests/test_sites.py) to one site.
