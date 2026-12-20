@@ -50,15 +50,21 @@ jobs:
           fi
 
   # Code quality + security + framework tests — site-independent, on every push/PR.
+  # Runs on every supported Python: 3.14 is the floor (pyproject `python = "^3.14"`), 3.15 the newest.
   checks:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.14", "3.15"]
+    name: checks (py${{ matrix.python }})
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # fidelity-lint diffs against the base ref
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
+          python-version: ${{ matrix.python }}
       - name: install Poetry + dev toolchain
         run: |
           pipx install poetry
@@ -82,7 +88,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: junit-unit
+          name: junit-unit-py${{ matrix.python }}   # artifact names must be unique across the matrix
           path: report-unit.xml
 
   # The site integration gate — the chosen site's packs under pytest + xdist. fail-fast off so
