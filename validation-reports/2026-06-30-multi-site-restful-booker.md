@@ -86,6 +86,13 @@ Re-verified after fixes: **41 tests pass** (+1), both gates green, both demos' R
 correct, fidelity + secrets clean, 0 broken links, live login + room read confirmed against the
 real site.
 
+### Panel
+
+- waived: this report predates the review-panel record rule (`engine/panel_section_lint.py`, 2026-09-06),
+  and no review-panel run is recorded for this change. The independent review that did run is the
+  adversarial subagent in § Adversarial review + fixes (no HIGH; two MED and two LOW, all fixed). Section
+  added on 2026-12-20 so that `pre-commit run --all-files` passes; the rest of the report is unchanged.
+
 ## Result
 
 All gates green on both sites; the framework now tests tickets of one site or another, CI can
