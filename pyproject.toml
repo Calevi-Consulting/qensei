@@ -16,12 +16,12 @@ python = "^3.14"
 
 [tool.poetry.group.dev.dependencies]
 # Pinned to the latest published majors/minors as the project's starting baseline.
-pytest = ">=9.0.3,<10"      # latest 9.x; >=9.0.3 closes CVE-2025-71176 (flagged by `make cve`)
-pytest-xdist = "^3.8"       # latest — parallel test execution (`pytest -n auto`)
-ruff = "^0.15"              # latest — lint + format
+pytest = ">=9.2.0,<10"      # latest 9.x; the floor stays above 9.0.3 (CVE-2025-71176, flagged by `make cve`)
+pytest-xdist = "^3.9"       # latest — parallel test execution (`pytest -n auto`)
+ruff = "^0.17"              # latest — lint + format
 pip-audit = "^2.10"         # latest — dependency CVE scan
-playwright = "^1.61"        # latest — browser automation for the UI testing capability
-pytest-playwright = "^0.8"  # latest — the `page` fixture + headed/slowmo options for the UI lane
+playwright = "^1.66"        # latest — browser automation for the UI testing capability
+pytest-playwright = "^0.10"  # latest — the `page` fixture + headed/slowmo options for the UI lane
 
 [tool.pytest.ini_options]
 # tools/tests = the zero-dependency unittest suite (also pytest-collectable);
