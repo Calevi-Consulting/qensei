@@ -34,7 +34,7 @@ jobs:
     outputs:
       matrix: ${{ steps.pick.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: pick
         env:
           SITE: ${{ github.event.inputs.site }}
@@ -53,10 +53,10 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0   # fidelity-lint diffs against the base ref
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
       - name: install Poetry + dev toolchain
@@ -79,7 +79,7 @@ jobs:
         run: python3 -m engine.panel_section_lint --changed --base "origin/${{ github.event.repository.default_branch }}...HEAD"
       - name: secrets scan
         run: make secrets
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: junit-unit
@@ -95,8 +95,8 @@ jobs:
       matrix: ${{ fromJSON(needs.select-sites.outputs.matrix) }}
     name: gate (${{ matrix.site }})
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
       - name: install Poetry + dev toolchain
@@ -107,7 +107,7 @@ jobs:
         env:
           QAF_SITES: ${{ matrix.sut }}
         run: poetry run pytest tests/test_sites.py --junitxml=report-${{ matrix.site }}.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: junit-${{ matrix.site }}
@@ -119,8 +119,8 @@ jobs:
   ui:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
       - name: install Poetry + chromium
@@ -130,7 +130,7 @@ jobs:
           poetry run playwright install --with-deps chromium
       - name: UI packs (Playwright, headless)
         run: poetry run pytest tests/test_ui.py --junitxml=report-ui.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: junit-ui
