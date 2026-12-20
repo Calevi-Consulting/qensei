@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Dev toolchain and CI dependencies updated; Python 3.15 checked in CI.** Poetry dev group: pytest 9.2,
+  pytest-xdist 3.9, ruff 0.17, playwright 1.66, pytest-playwright 0.10 (lockfile regenerated; pip-audit
+  clean). pytest-playwright 0.10 drops `pytest-base-url` as a dependency; the UI lane uses only `page`,
+  `--headed` and `--slowmo`, so nothing changes for it. Pre-commit hooks: ruff-pre-commit v0.17.8, gitleaks
+  v8.30.1. GitHub Actions: `checkout`, `setup-python` and `upload-artifact` move to v7 (Node 24, runner
+  >= 2.327.1). `scripts/install.sh` bootstraps uv 0.14.0 (installer sha256 re-pinned). The `checks` job
+  now runs on Python 3.14 and 3.15 on both GitHub and GitLab; the floor stays `python = "^3.14"`. The
+  runtime stays stdlib-only. Rollback: revert the commit and run `poetry install`.
+
 ### Fixed
 
 - **A seeded gate red now declares itself** ([#41](https://github.com/Calevi-Consulting/qensei/issues/41)).
