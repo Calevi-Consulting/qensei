@@ -8,10 +8,10 @@ flowchart LR
   ticket[Ticket] --> validate["/validate"]
   validate --> automate["/automate"]
   automate --> gate["make test"]
-  gate -->|pass| covered[Permanent regression coverage]
-  gate -->|fail| diagnose{Diagnose}
+  gate -->|fail| diagnose[Diagnose]
   diagnose --> real[REAL_BUG]
   diagnose --> wrong[TEST_BUG]
+  gate -->|pass| covered[Permanent regression coverage]
 ```
 
 - **Validate tickets:** `/validate` checks each acceptance criterion against the live system, over REST or
