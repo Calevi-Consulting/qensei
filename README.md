@@ -1,8 +1,29 @@
 # Qensei
 
-A generic, backend-aware QA framework: a hybrid of **test-case design**, **automated
-regression**, and **failure diagnostics**, governed by a reusable set of QA policies.
-Domain-agnostic — it works against any product through a System-Under-Test plugin.
+**Manual QA proves a ticket works once. Qensei turns that check into a permanent regression test and, when
+the test fails later, helps you tell whether the product broke or the test is wrong.**
+
+```mermaid
+flowchart LR
+  ticket[Ticket] --> validate["/validate"]
+  validate --> automate["/automate"]
+  automate --> gate["make test"]
+  gate -->|pass| covered[Permanent regression coverage]
+  gate -->|fail| diagnose{Diagnose}
+  diagnose --> real[REAL_BUG]
+  diagnose --> wrong[TEST_BUG]
+```
+
+- **Validate tickets:** `/validate` checks each acceptance criterion against the live system, over REST or
+  in a real browser.
+- **Automate what you validated:** `/automate` turns the result into a spec you approve and a regression pack.
+- **Trust the green:** `make test` is plain Python with no AI in the loop, and it alone decides pass or fail.
+- **Diagnose failures:** each one is classified as `REAL_BUG` or `TEST_BUG` by reading the backend source, or
+  as `INDETERMINATE` when that can't settle it.
+- **Find coverage gaps:** `make design` compares your backend's endpoints and rules with your tests.
+- **Bring your own product:** each system under test is a plugin, so the core stays untouched.
+
+Try it with no dependencies: `make demo`
 
 > **Qensei** = *Q* (QA) + *sensei*: an AI coding assistant (Claude Code) drives it like a QA sensei,
 > reading the backend to design cases and diagnose failures. The **deterministic engine** (`engine/`,
